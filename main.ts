@@ -22,6 +22,14 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Pasar Malam Twins: four procedural twin-picture scenes (night market, harbor dawn,
+// volcano village, Stasiun Senja), eight fair differences each, 32 in all. The dossier
+// below is built from the same game/ files the screenshots were rendered from.
+const ENTRY_TITLE = 'Pasar Malam Twins';
+const SCENE_COUNT = 4;
+const DIFFERENCES_PER_SCENE = 8;
+console.log(`${ENTRY_TITLE}: ${SCENE_COUNT} scenes x ${DIFFERENCES_PER_SCENE} differences`);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
